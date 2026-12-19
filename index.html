@@ -105,27 +105,50 @@ function changeLanguage(){
 }
 
 function speak(){
- if(!("speechSynthesis" in window)){
-  alert("Bu brauzer ovozli nutqni qo‘llab-quvvatlamaydi.");
-  return;
+ const synth = window.speechSynthesis;
+ const lang = document.getElementById("lang").value;
+
+ if(!synth){
+   alert("Brauzeringiz ovoz chiqarishni qo‘llamaydi.");
+   return;
  }
- speechSynthesis.cancel();
- let lang=document.getElementById("lang").value;
- let utterance=new SpeechSynthesisUtterance(greetings[lang]);
- utterance.lang=locales[lang];
- utterance.rate=0.88;
- utterance.pitch=0.85;
 
- let voices=speechSynthesis.getVoices();
- let matching=voices.filter(v=>v.lang.toLowerCase().startsWith(lang));
- let male=matching.find(v=>/male|man|муж|erkak/i.test(v.name));
- utterance.voice=male || matching[0] || null;
- speechSynthesis.speak(utterance);
+ synth.cancel();
+
+ const utterance = new SpeechSynthesisUtterance(greetings[lang]);
+
+ utterance.lang = locales[lang];
+ utterance.rate = 0.85;
+ utterance.pitch = 0.85;
+ utterance.volume = 1;
+
+ function play(){
+   const voices = synth.getVoices();
+   const matching = voices.filter(v =>
+     v.lang.toLowerCase().startsWith(lang)
+   );
+
+   if(matching.length > 0){
+     const male = matching.find(v =>
+       /male|man|муж/i.test(v.name)
+     );
+     utterance.voice = male || matching[0];
+   }
+
+   synth.speak(utterance);
+ }
+
+ if(synth.getVoices().length === 0){
+   synth.onvoiceschanged = function(){
+     synth.onvoiceschanged = null;
+     play();
+   };
+ } else {
+   play();
+ }
 }
 
-if("speechSynthesis" in window){
- speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-}
+window.speechSynthesis.getVoices();
 </script>
 </body>
 </html>

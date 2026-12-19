@@ -1,81 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dadajonim Lochinbek ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#160d2b,#47234d,#9b4668);
- color:white;text-align:center;
+ margin:0;min-height:100vh;padding:25px 15px;
  display:flex;align-items:center;justify-content:center;
- padding:25px;
+ font-family:Arial,sans-serif;color:white;text-align:center;
+ background:linear-gradient(135deg,#160d2b,#54264f,#a34c70);
 }
 .card{
- width:100%;max-width:650px;padding:35px 22px;
- border:1px solid #ffffff50;border-radius:28px;
- background:#ffffff12;backdrop-filter:blur(12px);
+ width:100%;max-width:650px;padding:30px 20px;
+ border:1px solid #ffffff55;border-radius:28px;
+ background:#ffffff16;backdrop-filter:blur(12px);
  box-shadow:0 15px 50px #0005;
 }
-h1{color:#ffd6a5;font-size:clamp(30px,7vw,48px)}
-p{font-size:19px;line-height:1.8}
-.gift{font-size:110px;cursor:pointer;transition:.5s}
-.gift:hover{transform:scale(1.12) rotate(8deg)}
-button{
- background:#e9a4bd;color:#35162b;border:0;
- padding:15px 27px;border-radius:30px;
- font-size:17px;font-weight:bold;cursor:pointer;
+h1{color:#ffdaae;font-size:clamp(27px,6vw,43px)}
+p{font-size:18px;line-height:1.7}
+button,select{
+ border:0;border-radius:25px;padding:14px 20px;
+ font-size:16px;margin:8px;cursor:pointer;
 }
-#wish{display:none;animation:show 1s}
-@keyframes show{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+button{background:#f2b3cc;color:#35162b;font-weight:bold}
+select{background:white;color:#44213b;max-width:95%}
+#gift{font-size:105px;cursor:pointer}
+#robot{font-size:100px;margin:15px}
+#ai{display:none;animation:show 1s}
+#languages{display:flex;justify-content:center;flex-wrap:wrap}
+#result{min-height:90px;padding:10px}
 .heart{position:fixed;top:-30px;animation:fall 5s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(400deg);opacity:0}}
+@keyframes show{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
 <div class="card">
- <h1>❤️ Dadajonim Lochinbek ❤️</h1>
- <p>Siz uchun yurakdan tayyorlangan kichik sovg‘a...</p>
+ <div id="start">
+  <h1>❤️ Dadajonim Lochinbek ❤️</h1>
+  <p>Siz uchun maxsus tayyorlangan sovg‘a!</p>
+  <div id="gift" onclick="openGift()">🎁</div>
+  <button onclick="openGift()">Sovg‘ani ochish 🎁</button>
+ </div>
 
- <div class="gift" onclick="openGift()">🎁</div>
- <button onclick="openGift()">Sovg‘ani ochish</button>
+ <div id="ai">
+  <h1>Tabriklar olamiga xush kelibsiz!</h1>
+  <div id="robot">🤖</div>
+  <h2>Men sizning tabrikchi robotingizman!</h2>
+  <p>Marhamat, tilni tanlang:</p>
 
- <div id="wish">
-  <h1>🎂 Tug‘ilgan kuningiz muborak, Dadajon!</h1>
-  <p>
-   Aziz dadajonim! Sizga uzoq umr,
-   mustahkam sog‘lik, cheksiz baxt va
-   oilamiz davrasida doimo xotirjamlik tilayman.
-   <br><br>
-   Bizning baxtimizga doimo sog‘-salomat bo‘ling.
-   Yuzingizdan tabassum, qalbingizdan quvonch
-   hech qachon arimasin.
-   <br><br>
-   Sizni juda yaxshi ko‘raman! ❤️
-  </p>
-  <div style="font-size:55px">🌹🎂💐</div>
-  <h2>Mehr bilan, farzandingiz ❤️</h2>
+  <div id="languages">
+   <select id="lang" onchange="changeLanguage()">
+    <option value="uz">🇺🇿 O‘zbekcha</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="ky">🇰🇬 Кыргызча</option>
+    <option value="kk">🇰🇿 Қазақша</option>
+   </select>
+  </div>
+
+  <div id="result">
+   <p id="message">Dadajon, tug‘ilgan kuningiz muborak!</p>
+  </div>
+  <button onclick="speak()">🔊 Gapirish</button>
+  <p style="font-size:14px">❤️ Mehr bilan, farzandingiz</p>
  </div>
 </div>
+
 <script>
-let opened=false;
+const greetings={
+ uz:"Assalomu alaykum, aziz Lochinbek dadajon! Sizni tavallud ayyomingiz bilan chin qalbimdan tabriklayman! Sizga uzoq umr, mustahkam sog‘lik, baxt va xotirjamlik tilayman. Doimo oilamiz baxtiga sog‘-salomat bo‘ling. Sizni juda yaxshi ko‘raman, dadajon!",
+ ru:"Дорогой папа Лочинбек! Поздравляю Вас с днём рождения! Желаю Вам крепкого здоровья, долгих лет жизни, счастья, радости и благополучия. Пусть каждый день приносит Вам улыбки и тепло. Я Вас очень люблю, папа!",
+ en:"Dear Dad Lochinbek! Happy Birthday! I wish you a long life, excellent health, happiness and endless joy. May every day bring you love, peace and beautiful moments. I love you so much, Dad!",
+ ky:"Кымбаттуу атам Лочинбек! Туулган күнүңүз менен чын жүрөктөн куттуктайм! Сизге бекем ден соолук, узун өмүр, бакыт жана үй-бүлөлүк тынчтык каалайм. Ар дайым аман болуңуз, ата! Сизди абдан жакшы көрөм!",
+ kk:"Қымбатты әкем Лочинбек! Туған күніңізбен шын жүректен құттықтаймын! Сізге зор денсаулық, ұзақ өмір, бақыт пен қуаныш тілеймін. Әрдайым аман-есен болыңыз, әке! Сізді қатты жақсы көремін!"
+};
+
+const locales={
+ uz:"uz-UZ",ru:"ru-RU",en:"en-US",
+ ky:"ky-KG",kk:"kk-KZ"
+};
+
 function openGift(){
- if(opened)return;
- opened=true;
- document.getElementById('wish').style.display='block';
- document.querySelector('.gift').textContent='🎉';
- for(let i=0;i<55;i++){
-  let e=document.createElement('div');
-  e.className='heart';
-  e.textContent=['❤️','✨','🌹','🎊'][Math.floor(Math.random()*4)];
-  e.style.left=Math.random()*100+'vw';
-  e.style.animationDuration=(2+Math.random()*4)+'s';
+ document.getElementById("start").style.display="none";
+ document.getElementById("ai").style.display="block";
+ for(let i=0;i<45;i++){
+  let e=document.createElement("div");
+  e.className="heart";
+  e.textContent=["❤️","✨","🌹","🎊"][Math.floor(Math.random()*4)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(2+Math.random()*4)+"s";
   document.body.appendChild(e);
   setTimeout(()=>e.remove(),6000);
  }
+}
+
+function changeLanguage(){
+ let lang=document.getElementById("lang").value;
+ document.getElementById("message").textContent=greetings[lang];
+ speechSynthesis.cancel();
+}
+
+function speak(){
+ if(!("speechSynthesis" in window)){
+  alert("Bu brauzer ovozli nutqni qo‘llab-quvvatlamaydi.");
+  return;
+ }
+ speechSynthesis.cancel();
+ let lang=document.getElementById("lang").value;
+ let utterance=new SpeechSynthesisUtterance(greetings[lang]);
+ utterance.lang=locales[lang];
+ utterance.rate=0.88;
+ utterance.pitch=0.85;
+
+ let voices=speechSynthesis.getVoices();
+ let matching=voices.filter(v=>v.lang.toLowerCase().startsWith(lang));
+ let male=matching.find(v=>/male|man|муж|erkak/i.test(v.name));
+ utterance.voice=male || matching[0] || null;
+ speechSynthesis.speak(utterance);
+}
+
+if("speechSynthesis" in window){
+ speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
 }
 </script>
 </body>

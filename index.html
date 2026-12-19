@@ -3,67 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tug‘ilgan kun muborak!</title>
+<title>Dadajonim Lochinbek ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#ffe0ec,#fff1d6,#f8d9ff);
- color:#713b59;text-align:center;padding:35px 15px;
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#160d2b,#47234d,#9b4668);
+ color:white;text-align:center;
+ display:flex;align-items:center;justify-content:center;
+ padding:25px;
 }
-main{max-width:650px;margin:auto}
-h1{font-size:clamp(30px,7vw,48px);color:#c04479}
-p{font-size:18px;line-height:1.7}
 .card{
- background:#ffffffc9;border-radius:25px;padding:30px 20px;
- box-shadow:0 12px 40px #a54c7130;margin-top:25px;
+ width:100%;max-width:650px;padding:35px 22px;
+ border:1px solid #ffffff50;border-radius:28px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 15px 50px #0005;
 }
-.gift{font-size:110px;cursor:pointer;transition:.4s}
-.gift:hover{transform:scale(1.12) rotate(-5deg)}
+h1{color:#ffd6a5;font-size:clamp(30px,7vw,48px)}
+p{font-size:19px;line-height:1.8}
+.gift{font-size:110px;cursor:pointer;transition:.5s}
+.gift:hover{transform:scale(1.12) rotate(8deg)}
 button{
- border:0;border-radius:30px;padding:14px 25px;
- background:#d94d88;color:white;font-size:17px;
- cursor:pointer;margin:10px;
+ background:#e9a4bd;color:#35162b;border:0;
+ padding:15px 27px;border-radius:30px;
+ font-size:17px;font-weight:bold;cursor:pointer;
 }
-#wish{display:none}
-#photos{font-size:45px;margin:20px}
-.heart{position:fixed;top:-30px;animation:fall 5s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+#wish{display:none;animation:show 1s}
+@keyframes show{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.heart{position:fixed;top:-30px;animation:fall 5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(400deg);opacity:0}}
 </style>
 </head>
 <body>
-<main>
- <h1>🎉 Tug‘ilgan kun muborak! 🎉</h1>
- <p>Bugun juda ham quvonchli va unutilmas kun!</p>
+<div class="card">
+ <h1>❤️ Dadajonim Lochinbek ❤️</h1>
+ <p>Siz uchun yurakdan tayyorlangan kichik sovg‘a...</p>
 
- <section class="card">
-  <h2>Siz uchun maxsus sovg‘a 🎁</h2>
-  <div class="gift" onclick="openGift()">🎁</div>
-  <button onclick="openGift()">Sovg‘ani ochish</button>
+ <div class="gift" onclick="openGift()">🎁</div>
+ <button onclick="openGift()">Sovg‘ani ochish</button>
 
-  <div id="wish">
-   <h2>💖 Eng ezgu tilaklarim!</h2>
-   <p>
-    Sizga uzoq umr, mustahkam sog‘lik,
-    cheksiz baxt va oilaviy xotirjamlik tilayman.
-    Har bir kuningiz quvonchga to‘lsin!
-    Barcha orzularingiz amalga oshsin!
-   </p>
-   <div id="photos">🌹 🎂 💐 ❤️</div>
-   <h2>Bayramingiz muborak! 🥳</h2>
-  </div>
- </section>
- <p>❤️ Mehr bilan tayyorlandi ❤️</p>
-</main>
-
+ <div id="wish">
+  <h1>🎂 Tug‘ilgan kuningiz muborak, Dadajon!</h1>
+  <p>
+   Aziz dadajonim! Sizga uzoq umr,
+   mustahkam sog‘lik, cheksiz baxt va
+   oilamiz davrasida doimo xotirjamlik tilayman.
+   <br><br>
+   Bizning baxtimizga doimo sog‘-salomat bo‘ling.
+   Yuzingizdan tabassum, qalbingizdan quvonch
+   hech qachon arimasin.
+   <br><br>
+   Sizni juda yaxshi ko‘raman! ❤️
+  </p>
+  <div style="font-size:55px">🌹🎂💐</div>
+  <h2>Mehr bilan, farzandingiz ❤️</h2>
+ </div>
+</div>
 <script>
+let opened=false;
 function openGift(){
+ if(opened)return;
+ opened=true;
  document.getElementById('wish').style.display='block';
  document.querySelector('.gift').textContent='🎉';
- for(let i=0;i<45;i++){
+ for(let i=0;i<55;i++){
   let e=document.createElement('div');
   e.className='heart';
-  e.textContent=['💖','✨','🎊','🌸'][Math.floor(Math.random()*4)];
+  e.textContent=['❤️','✨','🌹','🎊'][Math.floor(Math.random()*4)];
   e.style.left=Math.random()*100+'vw';
   e.style.animationDuration=(2+Math.random()*4)+'s';
   document.body.appendChild(e);
